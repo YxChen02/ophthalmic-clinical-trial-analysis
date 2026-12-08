@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Ophthalmic trial analysis</title>
+<style>body{max-width:1000px;margin:40px auto;font:17px/1.6 system-ui;padding:20px;color:#172033}table{border-collapse:collapse;font-size:14px}td,th{padding:8px;border:1px solid #ccc}img{max-width:100%}</style>
+<h1>Laser treatment and vision loss in diabetic retinopathy</h1>
+<p>Generated: 2026-12-08. Educational secondary analysis of public DRS high-risk subset.</p>
+<h2>Design and estimand</h2>
+<p>197 patients, 394 eye records. One eye per patient was randomized to laser. Primary estimand: marginal treatment hazard ratio using a Cox model with patient-cluster robust standard errors.</p>
+<p>The endpoint is visual acuity below 5/200 on two consecutive visits. Dataset times are shifted by 6.5 months; axes retain that scale. The eye field identifies the assigned treated eye, not the anatomical side of each row.</p>
+<h2>Data quality</h2>
+<table><tr><th>check</th><th>passed</th></tr><tr><td>No missing values</td><td>TRUE</td></tr><tr><td>Unique patient-treatment keys</td><td>TRUE</td></tr><tr><td>Valid patient pairs</td><td>TRUE</td></tr><tr><td>Valid binary codes</td><td>TRUE</td></tr><tr><td>Nonnegative finite follow-up</td><td>TRUE</td></tr><tr><td>Finite age and risk</td><td>TRUE</td></tr></table>
+<h2>Descriptive results</h2>
+<table><tr><th>group</th><th>eyes</th><th>events</th><th>observed_event_fraction</th><th>risk_median</th><th>risk_q1</th><th>risk_q3</th><th>observed_time_median</th></tr><tr><td>Control</td><td>197</td><td>101</td><td>0.5126904</td><td>10</td><td>9</td><td>11</td><td>32.63</td></tr><tr><td>Laser</td><td>197</td><td> 54</td><td>0.2741117</td><td> 9</td><td>9</td><td>11</td><td>42.23</td></tr></table>
+<p>Observed event fractions are descriptive and do not adjust for censoring. Median observed time is not reverse-KM median follow-up. Outcomes and follow-up are not baseline characteristics.</p>
+<h2>Treatment effect</h2>
+<p>Primary HR 0.460 (95% CI 0.345 to 0.614), robust Wald p = 1.389e-07. HR describes instantaneous event rates, not cumulative risk reduction.</p>
+<table><tr><th>model</th><th>term</th><th>HR</th><th>lower95</th><th>upper95</th><th>p_value</th></tr><tr><td>primary</td><td>treatmentLaser</td><td>0.4599500</td><td>0.3445020</td><td>0.6140865</td><td>1.388699e-07</td></tr><tr><td>adjusted</td><td>treatmentLaser</td><td>0.4567341</td><td>0.3399505</td><td>0.6136364</td><td>1.979601e-07</td></tr><tr><td>adjusted</td><td>age</td><td>1.0090701</td><td>0.9892987</td><td>1.0292367</td><td>3.711496e-01</td></tr><tr><td>adjusted</td><td>typeadult</td><td>0.8604109</td><td>0.4817155</td><td>1.5368138</td><td>6.114504e-01</td></tr><tr><td>adjusted</td><td>risk</td><td>1.1597589</td><td>1.0342123</td><td>1.3005461</td><td>1.123068e-02</td></tr><tr><td>paired</td><td>treatmentLaser</td><td>0.3873899</td><td>0.2604823</td><td>0.5761274</td><td>2.826669e-06</td></tr><tr><td>paired</td><td>risk</td><td>1.0801967</td><td>0.8643029</td><td>1.3500185</td><td>4.977131e-01</td></tr></table>
+<img src="../figures/cox_forest.png" alt="Cox forest plot">
+<h2>Descriptive survival</h2><img src="../figures/kaplan_meier.png" alt="Kaplan Meier plot">
+<p>KM curves are descriptive; no independence-based log-rank p value or confidence bands are reported. Risk-set counts are in km_landmarks.csv.</p>
+<h2>Proportional hazards diagnostics</h2>
+<table><tr><th>chisq</th><th>df</th><th>p</th></tr><tr><td>0.491895272573459</td><td>1</td><td>0.483083082734518</td></tr><tr><td>0.491895272573459</td><td>1</td><td>0.483083082734518</td></tr></table>
+<img src="../figures/ph_primary.png" alt="Schoenfeld residual diagnostics">
+<p>Schoenfeld tests and plots are diagnostic screens. The standard test is not a cluster-robust PH test. A small p value or systematic time trend requires reconsidering a constant HR and a revised time-varying analysis; no automatic clinical conclusion is made.</p>
+<h2>Limitations</h2><p>This is a historical selected high-risk subset, not a modern lens or myopia trial. Generalization is limited. Cox inference assumes appropriate censoring and model form; cluster robust errors address within-patient correlation but not informative censoring or model misspecification. Adjusted and paired models estimate different conditional contrasts and are supportive. No exploratory subgroup claims or clinical recommendations are made.</p>
+<h2>Reproducibility and sources</h2><p>See sessionInfo.txt, analysis_plan.md and the scripts. No missing data are imputed; failed validation halts analysis.</p>
+<p><a href="https://stat.ethz.ch/R-manual/R-devel/library/survival/html/retinopathy.html">survival dataset documentation</a>. Huster, Brookmeyer &amp; Self (1989), Biometrics 45:145–156.</p></html>

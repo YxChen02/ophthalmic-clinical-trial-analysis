@@ -1,0 +1,12 @@
+# Run from the project root: Rscript run_analysis.R
+args <- commandArgs(trailingOnly = FALSE)
+script <- grep("^--file=", args, value = TRUE)
+if (length(script)) setwd(dirname(normalizePath(sub("^--file=", "", script[1]))))
+if (!requireNamespace("survival", quietly = TRUE)) stop("Install survival: install.packages('survival')")
+library(survival)
+for (d in c("data", "figures", "reports")) dir.create(d, showWarnings = FALSE)
+source("scripts/01_data_validation.R")
+source("scripts/02_analysis.R")
+source("scripts/03_report.R")
+writeLines(capture.output(sessionInfo()), "reports/sessionInfo.txt")
+message("Completed. Open reports/clinical_study_report.html")

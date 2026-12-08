@@ -1,0 +1,6 @@
+---
+title: "Ophthalmic Trial Analysis"
+format: html
+---
+
+Run `Rscript run_analysis.R` from the project root, then open [the full analysis](clinical_study_report.html).

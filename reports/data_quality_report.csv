@@ -1,0 +1,7 @@
+"check","passed"
+"No missing values",TRUE
+"Unique patient-treatment keys",TRUE
+"Valid patient pairs",TRUE
+"Valid binary codes",TRUE
+"Nonnegative finite follow-up",TRUE
+"Finite age and risk",TRUE

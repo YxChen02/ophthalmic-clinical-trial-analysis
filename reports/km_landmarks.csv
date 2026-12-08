@@ -1,0 +1,11 @@
+"group","time","n_risk","survival"
+"treatment=Control",0,197,1
+"treatment=Control",12,148,0.782939906967492
+"treatment=Control",24,116,0.633391003153669
+"treatment=Control",36,95,0.560523605830524
+"treatment=Control",48,53,0.472141623826885
+"treatment=Laser",0,197,1
+"treatment=Laser",12,164,0.885843580537515
+"treatment=Laser",24,143,0.809823168297274
+"treatment=Laser",36,122,0.745504505581834
+"treatment=Laser",48,75,0.708662032891518

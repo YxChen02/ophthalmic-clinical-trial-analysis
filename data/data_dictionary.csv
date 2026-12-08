@@ -1,0 +1,10 @@
+variable,level,description
+id,patient,Subject identifier
+laser,patient,Laser type assigned to treated eye
+eye,patient,Side assigned to treatment (not side of current row)
+age,patient,Age at diabetes diagnosis in years
+type,patient,Diagnosis-age category juvenile or adult
+trt,eye,0 control; 1 laser treatment
+futime,eye,Event or censoring time in months on dataset scale shifted by 6.5 months
+status,eye,0 censored; 1 vision loss
+risk,eye,Baseline eye risk score
