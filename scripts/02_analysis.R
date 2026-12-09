@@ -38,8 +38,10 @@ png("figures/risk_boxplot.png",width=1200,height=850,res=140)
 boxplot(risk~treatment,data=df,col=c("#D97706","#2563EB"),ylab="Eye risk score",main="Baseline eye risk");dev.off()
 t <- subset(results,term=="treatmentLaser")
 png("figures/cox_forest.png",width=1200,height=850,res=140)
-plot(t$HR,seq_len(nrow(t)),log="x",xlim=range(t$lower95,t$upper95),yaxt="n",pch=19,
+plot(t$HR,seq_len(nrow(t)),log="x",xlim=c(min(t$lower95) * 0.9, max(1, t$upper95) * 1.12),
+ yaxt="n",xaxt="n",pch=19,
  xlab="Hazard ratio (95% CI)",ylab="",main="Laser treatment effect")
+axis(1, at=c(0.25, 0.4, 0.6, 0.8, 1), labels=c("0.25", "0.40", "0.60", "0.80", "1.00"))
 axis(2,at=seq_len(nrow(t)),labels=t$model,las=1)
 segments(t$lower95,seq_len(nrow(t)),t$upper95,seq_len(nrow(t)));abline(v=1,lty=2);dev.off()
 saveRDS(list(models=models,ph=ph,km=km),"reports/fitted_models.rds")
